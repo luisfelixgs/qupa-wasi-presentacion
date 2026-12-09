@@ -70,6 +70,7 @@ select option { color: #111; }
   border-left: 1px solid var(--line); background: var(--panel);
   padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
 }
+.script > * { flex: none; }
 .cam { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
 .cam video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; transform: scaleX(-1); }
 .camopts { display: flex; gap: 6px; padding: 6px; background: rgba(0, 0, 0, 0.5); }
