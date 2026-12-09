@@ -1,0 +1,90 @@
+:root {
+  --bg: #0b1a13;
+  --panel: #10261b;
+  --line: rgba(244, 241, 232, 0.12);
+  --ink: #f4f1e8;
+  --muted: #b9c8bd;
+  --green: #7ddb8a;
+  --amber: #f2c14e;
+  --red: #e5484d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.hidden { display: none !important; }
+
+/* Top bar */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; }
+.logo { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 20px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); font-size: 13px; }
+.rec { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.time { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 52px; text-align: right; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: #4b5a50; }
+.dot.on { background: var(--red); animation: blink 1s steps(2, start) infinite; }
+.dot.paused { background: var(--amber); }
+@keyframes blink { to { visibility: hidden; } }
+
+.btn, select {
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+  background: rgba(244, 241, 232, 0.08); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 12px; cursor: pointer; text-decoration: none;
+}
+select { padding: 7px 8px; }
+select option { color: #111; }
+.btn:hover:not(:disabled) { background: rgba(244, 241, 232, 0.16); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.red { background: var(--red); border-color: var(--red); }
+.btn.ok { background: var(--green); border-color: var(--green); color: #0b1a13; }
+.btn.ghost { background: transparent; }
+
+/* Layout: slide left, script right */
+.stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 420px; }
+.deck { display: flex; flex-direction: column; min-width: 0; padding: 16px; gap: 10px; }
+.frame {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  background: #000; border-radius: 12px; overflow: hidden;
+}
+.frame img { max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; }
+.frame:fullscreen { border-radius: 0; }
+.nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.nav .btn { font-size: 20px; padding: 4px 16px; }
+#counter { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 64px; text-align: center; }
+.thumbs { list-style: none; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.thumbs li { flex: none; width: 92px; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; opacity: 0.6; }
+.thumbs li.on { border-color: var(--green); opacity: 1; }
+.thumbs img { width: 100%; display: block; }
+
+/* Script panel */
+.script {
+  border-left: 1px solid var(--line); background: var(--panel);
+  padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+}
+.cam { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
+.cam video { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; transform: scaleX(-1); }
+.camopts { display: flex; gap: 6px; padding: 6px; background: rgba(0, 0, 0, 0.5); }
+.camopts select { flex: 1; min-width: 0; font-size: 12px; }
+.speaker { display: flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 600; }
+.chip {
+  background: var(--amber); color: #0b1a13; font-weight: 800; border-radius: 999px; padding: 4px 12px; font-size: 15px;
+}
+.text { font-size: 21px; line-height: 1.55; white-space: pre-wrap; }
+.nextup { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.hint { color: #7f9184; font-size: 12px; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .stage { grid-template-columns: 1fr; }
+  .frame { flex: none; }
+  .script { border-left: 0; border-top: 1px solid var(--line); }
+}
